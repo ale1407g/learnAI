@@ -1,3 +1,4 @@
+/** @jsxImportSource @/lib/translatable */
 "use client";
 import { Search, X } from "lucide-react";
 import Link from "next/link";

@@ -1,3 +1,4 @@
+/** @jsxImportSource @/lib/translatable */
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Slider } from "./ui";

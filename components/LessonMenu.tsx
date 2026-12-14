@@ -1,3 +1,4 @@
+/** @jsxImportSource @/lib/translatable */
 "use client";
 import { ChevronLeft, ChevronRight, Menu, X } from "lucide-react";
 import Link from "next/link";

@@ -1,3 +1,4 @@
+/** @jsxImportSource @/lib/translatable */
 "use client";
 export function Slider({ label, value, min, max, step = 1, set, show }: { label: string; value: number; min: number; max: number; step?: number; set: (v: number) => void; show?: (v: number) => string }) {
   return <label className="slider"><span>{label} <output>{show ? show(value) : value}</output></span><input type="range" style={{ "--p": `${((value - min) / (max - min)) * 100}%` } as React.CSSProperties} min={min} max={max} step={step} value={value} onChange={(e) => set(+e.target.value)} /></label>;

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LessonMenu } from "@/components/LessonMenu";
 import { MarkDone } from "@/components/Progress";
 import { Visual } from "@/components/Visual";
-import { chapterBySlug, chapters, html } from "@/lib/content";
+import { chapterBySlug, chapters, lesson } from "@/lib/content";
 import { chapterStyle } from "@/lib/viridis";
 import { visualFor } from "@/lib/visuals";
 
@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function TopicPage({ params }: Props) {
   const { c, t } = await find(params);
   const link = (k: number) => c.topics[k] && `/chapters/${c.slug}/${c.topics[k].slug}/`;
+  const text = lesson(t.body);
   const nextChapter = chapters[c.n + 1];
   return (
     <div className="lesson" style={chapterStyle(c.n)}>
@@ -36,7 +37,7 @@ export default async function TopicPage({ params }: Props) {
         <div className="split">
           <div className="look"><Visual spec={visualFor(c.n, t.index, t.title)} title={t.title} /></div>
           <div className="read">
-            <div className="prose" dangerouslySetInnerHTML={{ __html: html(t.body) }} />
+            <div className={text.rich ? "prose rich" : "prose"} dangerouslySetInnerHTML={{ __html: text.html }} />
             <MarkDone id={`${c.slug}/${t.slug}`} />
           </div>
         </div>

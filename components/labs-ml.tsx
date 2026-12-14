@@ -1,3 +1,4 @@
+/** @jsxImportSource @/lib/translatable */
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Bars, Btn, Controls, Note, Say, Seg, Slider, f2, gauss, pct, rng } from "./ui";

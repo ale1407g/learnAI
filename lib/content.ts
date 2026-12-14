@@ -20,15 +20,26 @@ const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").rep
 const marked = new Marked({
   gfm: true,
   renderer: {
+    // Code must stay as it is when the browser translates the page.
+    codespan: ({ text }) => `<code translate="no">${escape(text)}</code>`,
     code({ text, lang }) {
       const known = lang && lang !== "text" && hljs.getLanguage(lang);
       const html = known ? hljs.highlight(text, { language: lang }).value : escape(text);
-      return `<pre tabindex="0"><code>${html}</code></pre>`;
+      return `<pre tabindex="0" translate="no"><code>${html}</code></pre>`;
     },
   },
 });
 export const html = (md: string) =>
-  (marked.parse(md) as string).replace(/<table>/g, '<div class="table" tabindex="0"><table>').replace(/<\/table>/g, "</table></div>");
+  (marked.parse(md) as string).replace(/<code>(?=[^]*?<\/summary>)/g, (x, at: number, all: string) => (all.lastIndexOf("<summary>", at) > all.lastIndexOf("</summary>", at) ? '<code translate="no">' : x)).replace(/<table>/g, '<div class="table" tabindex="0"><table>').replace(/<\/table>/g, "</table></div>");
+// Long explanations use "##### Title" for each section. "> _Try it._ text" (or Example, Common mistake, In short) becomes a highlighted block.
+const notes: Record<string, string> = { "Try it": "try", Example: "example", "Common mistake": "mistake", "In short": "short" };
+export function lesson(md: string) {
+  const [lead, ...parts] = html(md)
+    .replace(/<blockquote>\s*<p><em>(.+?)\.<\/em>\s*([\s\S]*?)<\/blockquote>/g, (all, name: string, text: string) =>
+      notes[name] ? `<div class="callout ${notes[name]}"><b>${name}</b><p>${text}</div>` : all)
+    .split(/(?=<h5>)/);
+  return { rich: parts.length > 0, html: lead + parts.map((p) => p.replace(/<h5>(.+?)<\/h5>([\s\S]*)/, "<section><h2>$1</h2><div>$2</div></section>")).join("") };
+}
 export const inline = (md: string) => marked.parseInline(md) as string;
 
 function modules(text: string) {

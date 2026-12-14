@@ -1,3 +1,4 @@
+/** @jsxImportSource @/lib/translatable */
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { viridis } from "@/lib/viridis";

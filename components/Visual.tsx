@@ -1,3 +1,4 @@
+/** @jsxImportSource @/lib/translatable */
 "use client";
 import { useState } from "react";
 import type { Spec } from "@/lib/visuals";

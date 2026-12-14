@@ -25,3 +25,16 @@ To open it from a phone on the same Wi-Fi, use the "Network" address that `npm r
 | `app/` | The pages and the styles (`globals.css`) |
 
 If you add, remove or rename a topic in the Markdown files, update `lib/visuals.ts` too. The build stops and names the topic if its visual is missing.
+
+## Writing a long explanation
+
+Inside a topic of "every topic explained", start each section with `##### Title`. These blocks get their own design:
+
+- `> _Try it._ text`, and the same with `_Example._`, `_Common mistake._` and `_In short._`
+- `<details><summary>Question</summary>`, an empty line, the answer, an empty line, `</details>`
+
+Chapters 0 to 3 are the model to follow.
+
+## Browser translation
+
+The site is in English and readers can use their browser's translator. Translators replace the text in the page, which breaks React components that change their text. So every component with changing text starts with `/** @jsxImportSource @/lib/translatable */`. Keep that line in new ones. Code blocks are marked so that they are not translated.

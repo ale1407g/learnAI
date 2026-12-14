@@ -1,3 +1,4 @@
+/** @jsxImportSource @/lib/translatable */
 "use client";
 import { Check, Eye, Hammer, Microscope } from "lucide-react";
 import Link from "next/link";
